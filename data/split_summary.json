@@ -1,0 +1,47 @@
+{
+  "seed": 42,
+  "target_proportions": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "counts_by_category": {
+    "train": {
+      "benign": 299,
+      "malignant": 143,
+      "normal": 91
+    },
+    "val": {
+      "benign": 64,
+      "malignant": 30,
+      "normal": 20
+    },
+    "test": {
+      "benign": 64,
+      "malignant": 30,
+      "normal": 20
+    },
+    "excluded": {
+      "benign": 10,
+      "malignant": 7,
+      "normal": 2
+    }
+  },
+  "total_source_images": 780,
+  "total_included_images": 761,
+  "multi_mask_samples_included": 17,
+  "published_duplicate_pair_count": 237,
+  "multi_image_groups_included": 145,
+  "mixed_category_excluded_group_count": 8,
+  "duplicate_grouping": "Connected groups from published Appendix B Tables B1/B2 plus pixel-identical RGB images. All retained members stay in one split.",
+  "duplicate_audit_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10293973/",
+  "other_audit_flags": "Appendix B non-breast images, needles and other flags were not used as additional exclusion rules.",
+  "patient_identifiers_available": false,
+  "mask_values": {
+    "background": 0,
+    "foreground": 255
+  },
+  "multi_mask_handling": "Pixelwise union of every source mask for the image",
+  "source_paths_relative_to": "Dataset_BUSI",
+  "output_paths_relative_to": "Dataset_BUSI/splits"
+}

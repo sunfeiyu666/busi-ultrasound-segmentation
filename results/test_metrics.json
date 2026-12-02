@@ -1,0 +1,122 @@
+{
+  "manifest_sha256": "81f6ee5cf9dd8597dfd9936dcf3108e58b98606a1235a32180dfa75133b2758b",
+  "test_counts": {
+    "benign": 64,
+    "malignant": 30,
+    "normal": 20
+  },
+  "protocol": {
+    "E2": {
+      "config": {
+        "model": "unet",
+        "preprocess": "raw",
+        "epochs": 30,
+        "manifest_sha256": "81f6ee5cf9dd8597dfd9936dcf3108e58b98606a1235a32180dfa75133b2758b",
+        "parameters": 121033,
+        "device": "cpu",
+        "device_name": "CPU",
+        "torch_version": "2.7.1+cpu",
+        "image_size": 128,
+        "batch_size": 16,
+        "learning_rate": 0.001,
+        "seed": 42,
+        "loss": "bce",
+        "threshold": 0.5,
+        "train_images": 533,
+        "val_images": 114
+      },
+      "best_epoch": 29,
+      "checkpoint_sha256": "38f851a5297d3a1fecc1279ca464ef087aadf3832ff2b6e824f1efcd42acbfb0"
+    },
+    "E3": {
+      "config": {
+        "model": "unet",
+        "preprocess": "clahe",
+        "epochs": 30,
+        "manifest_sha256": "81f6ee5cf9dd8597dfd9936dcf3108e58b98606a1235a32180dfa75133b2758b",
+        "parameters": 121033,
+        "device": "cpu",
+        "device_name": "CPU",
+        "torch_version": "2.7.1+cpu",
+        "image_size": 128,
+        "batch_size": 16,
+        "learning_rate": 0.001,
+        "seed": 42,
+        "loss": "bce",
+        "threshold": 0.5,
+        "train_images": 533,
+        "val_images": 114
+      },
+      "best_epoch": 24,
+      "checkpoint_sha256": "eb9edd8dfddc61f637156a91b7f49cfef692073b713bf371b66dca79f91c98bb"
+    },
+    "E4": {
+      "config": {
+        "model": "attention-unet",
+        "preprocess": "raw",
+        "epochs": 30,
+        "manifest_sha256": "81f6ee5cf9dd8597dfd9936dcf3108e58b98606a1235a32180dfa75133b2758b",
+        "parameters": 122464,
+        "device": "cpu",
+        "device_name": "CPU",
+        "torch_version": "2.7.1+cpu",
+        "image_size": 128,
+        "batch_size": 16,
+        "learning_rate": 0.001,
+        "seed": 42,
+        "loss": "bce",
+        "threshold": 0.5,
+        "train_images": 533,
+        "val_images": 114
+      },
+      "best_epoch": 28,
+      "checkpoint_sha256": "fb11efa392c1283448cd88385530f35ff186271919846b90175ca5cd108b3eb0"
+    }
+  },
+  "metrics": [
+    {
+      "experiment": "E1",
+      "method": "Otsu",
+      "lesion_dice": 0.20095732393852764,
+      "lesion_iou": 0.12750760140713363,
+      "lesion_count": 94,
+      "normal_count": 20,
+      "normal_false_positives": 20,
+      "normal_false_positive_rate": 1.0,
+      "lesions_with_empty_prediction": 0
+    },
+    {
+      "experiment": "E2",
+      "method": "U-Net",
+      "lesion_dice": 0.6137105616648612,
+      "lesion_iou": 0.5076874047258887,
+      "lesion_count": 94,
+      "normal_count": 20,
+      "normal_false_positives": 15,
+      "normal_false_positive_rate": 0.75,
+      "lesions_with_empty_prediction": 8
+    },
+    {
+      "experiment": "E3",
+      "method": "CLAHE + U-Net",
+      "lesion_dice": 0.6172023559221141,
+      "lesion_iou": 0.49701998259289765,
+      "lesion_count": 94,
+      "normal_count": 20,
+      "normal_false_positives": 19,
+      "normal_false_positive_rate": 0.95,
+      "lesions_with_empty_prediction": 2
+    },
+    {
+      "experiment": "E4",
+      "method": "Attention U-Net",
+      "lesion_dice": 0.571427860732883,
+      "lesion_iou": 0.46230172788541607,
+      "lesion_count": 94,
+      "normal_count": 20,
+      "normal_false_positives": 6,
+      "normal_false_positive_rate": 0.3,
+      "lesions_with_empty_prediction": 11
+    }
+  ]
+}

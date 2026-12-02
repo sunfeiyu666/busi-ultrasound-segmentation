@@ -1,0 +1,114 @@
+{
+  "selection_split": "val",
+  "manifest_sha256": "81f6ee5cf9dd8597dfd9936dcf3108e58b98606a1235a32180dfa75133b2758b",
+  "max_normal_errors_out_of_20": 4,
+  "max_empty_lesion_predictions_out_of_94": 9,
+  "experiments": {
+    "bce": {
+      "default": {
+        "experiment": "bce",
+        "threshold": 0.5,
+        "min_component_pixels": 0,
+        "lesion_dice": 0.5310528923521052,
+        "lesion_iou": 0.4357169753041476,
+        "lesion_count": 94,
+        "normal_count": 20,
+        "normal_false_positives": 6,
+        "normal_false_positive_rate": 0.3,
+        "lesions_with_empty_prediction": 4
+      },
+      "max_dice": {
+        "experiment": "bce",
+        "threshold": 0.45,
+        "min_component_pixels": 32,
+        "lesion_dice": 0.5336007910910102,
+        "lesion_iou": 0.43671875665069093,
+        "lesion_count": 94,
+        "normal_count": 20,
+        "normal_false_positives": 4,
+        "normal_false_positive_rate": 0.2,
+        "lesions_with_empty_prediction": 6
+      },
+      "balanced": {
+        "experiment": "bce",
+        "threshold": 0.45,
+        "min_component_pixels": 32,
+        "lesion_dice": 0.5336007910910102,
+        "lesion_iou": 0.43671875665069093,
+        "lesion_count": 94,
+        "normal_count": 20,
+        "normal_false_positives": 4,
+        "normal_false_positive_rate": 0.2,
+        "lesions_with_empty_prediction": 6
+      },
+      "balanced_threshold_only": {
+        "experiment": "bce",
+        "threshold": 0.6,
+        "min_component_pixels": 0,
+        "lesion_dice": 0.5270410738625332,
+        "lesion_iou": 0.4348220182730842,
+        "lesion_count": 94,
+        "normal_count": 20,
+        "normal_false_positives": 4,
+        "normal_false_positive_rate": 0.2,
+        "lesions_with_empty_prediction": 5
+      },
+      "default_by_lesion_size": {
+        "smaller_half": {
+          "count": 47,
+          "median_target_pixels": 382.0,
+          "dice": 0.47321928934953644,
+          "empty_predictions": 3
+        },
+        "larger_half": {
+          "count": 47,
+          "median_target_pixels": 2243.0,
+          "dice": 0.588886495354674,
+          "empty_predictions": 1
+        }
+      }
+    },
+    "bce-dice": {
+      "default": {
+        "experiment": "bce-dice",
+        "threshold": 0.5,
+        "min_component_pixels": 0,
+        "lesion_dice": 0.5631946464592668,
+        "lesion_iou": 0.46866342497461366,
+        "lesion_count": 94,
+        "normal_count": 20,
+        "normal_false_positives": 12,
+        "normal_false_positive_rate": 0.6,
+        "lesions_with_empty_prediction": 3
+      },
+      "max_dice": {
+        "experiment": "bce-dice",
+        "threshold": 0.3,
+        "min_component_pixels": 64,
+        "lesion_dice": 0.5673102068942205,
+        "lesion_iou": 0.47415125391081697,
+        "lesion_count": 94,
+        "normal_count": 20,
+        "normal_false_positives": 10,
+        "normal_false_positive_rate": 0.5,
+        "lesions_with_empty_prediction": 6
+      },
+      "balanced": null,
+      "balanced_threshold_only": null,
+      "default_by_lesion_size": {
+        "smaller_half": {
+          "count": 47,
+          "median_target_pixels": 382.0,
+          "dice": 0.5404751171836453,
+          "empty_predictions": 1
+        },
+        "larger_half": {
+          "count": 47,
+          "median_target_pixels": 2243.0,
+          "dice": 0.5859141757348884,
+          "empty_predictions": 2
+        }
+      }
+    }
+  }
+}

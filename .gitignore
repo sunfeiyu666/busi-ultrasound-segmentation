@@ -1,0 +1,14 @@
+/.conda/
+/.busi_packages/
+/.busi_env_cache/
+/Dataset_BUSI/
+/local/
+/runs/
+__pycache__/
+*.pyc
+*.pt
+*.pth
+*.zip
+*.docx
+.env
+.env.*

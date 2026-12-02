@@ -1,0 +1,40 @@
+{
+  "selection_split": "val",
+  "manifest_sha256": "81f6ee5cf9dd8597dfd9936dcf3108e58b98606a1235a32180dfa75133b2758b",
+  "threshold": 0.5,
+  "comparison_space": "native mask dimensions, bilinear resize before thresholding",
+  "experiments": [
+    {
+      "input_size": 128,
+      "training_seconds": 163.884,
+      "best_epoch": 27,
+      "validation_dice_at_model_size": 0.5631946464592668,
+      "native_lesion_dice": 0.5631816495519606,
+      "native_lesion_iou": 0.46878392128055635,
+      "lesion_images": 94,
+      "normal_images": 20,
+      "normal_false_positives": 12,
+      "lesions_with_empty_prediction": 3,
+      "smaller_lesions": 47,
+      "smaller_lesion_median_image_fraction": 0.02321087930298036,
+      "smaller_lesion_dice": 0.5404031706217111,
+      "smaller_lesions_with_empty_prediction": 1
+    },
+    {
+      "input_size": 192,
+      "training_seconds": 387.998,
+      "best_epoch": 20,
+      "validation_dice_at_model_size": 0.547457493498818,
+      "native_lesion_dice": 0.5474465506870961,
+      "native_lesion_iou": 0.4478711189732218,
+      "lesion_images": 94,
+      "normal_images": 20,
+      "normal_false_positives": 9,
+      "lesions_with_empty_prediction": 1,
+      "smaller_lesions": 47,
+      "smaller_lesion_median_image_fraction": 0.02321087930298036,
+      "smaller_lesion_dice": 0.49177373406871644,
+      "smaller_lesions_with_empty_prediction": 0
+    }
+  ]
+}
