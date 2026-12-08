@@ -80,4 +80,19 @@ python -m busi.resolution
 
 补充验证比较损失函数、阈值和图像分辨率。[阈值与后处理结果](results/validation_summary.json) · [分辨率对照](results/resolution_summary.json)
 
+### 复现选题分析中的补充交付
+
+先完成 E2–E4 和上面的 128×128 BCE + Dice 训练，该权重对应 E5。E6 使用 CLAHE、Attention U-Net 和 BCE + Dice。E7 与 M1 分别与 E2 比较双边滤波和中值滤波。
+
+```powershell
+python -m busi.closeout data-summary
+python -m busi.closeout train E6
+python -m busi.closeout train E7
+python -m busi.closeout train M1
+python -m busi.closeout thresholds
+python -m busi.closeout evaluate
+```
+
+训练记录、阈值结果和数据预览写入 `runs/busi_closeout/`。同一测试划分上的补充评估写入 `runs/busi_closeout/assessment/`，记录逐图指标、参数量和 CPU 推理时间。演示检测到 E5 和 E6 的权重后，会提供对应选项。
+
 四人分工、交付内容及完成状态见 [项目计划](docs/PROJECT_PLAN.md)。

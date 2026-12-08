@@ -18,14 +18,22 @@ from torch.utils.data import DataLoader, TensorDataset
 from . import ROOT
 
 THRESHOLD = 0.5
+PREPROCESSING = ("raw", "clahe", "median", "bilateral")
 
 
 def prepare_image(image, size, preprocess="raw"):
     pixels = np.asarray(image.convert("L").resize((size, size), Image.Resampling.BILINEAR))
-    if preprocess == "clahe":
+    if preprocess != "raw":
         import cv2
 
-        pixels = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8)).apply(pixels)
+        if preprocess == "clahe":
+            pixels = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8)).apply(pixels)
+        elif preprocess == "median":
+            pixels = cv2.medianBlur(pixels, 3)
+        elif preprocess == "bilateral":
+            pixels = cv2.bilateralFilter(pixels, d=5, sigmaColor=30, sigmaSpace=5)
+        else:
+            raise ValueError(f"Unknown preprocessing method: {preprocess}")
     return pixels.astype(np.float32) / 255
 
 
@@ -212,7 +220,7 @@ def main():
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--loss", choices=("bce", "bce-dice"), default="bce")
     parser.add_argument("--model", choices=("unet", "attention-unet"), default="unet")
-    parser.add_argument("--preprocess", choices=("raw", "clahe"), default="raw")
+    parser.add_argument("--preprocess", choices=PREPROCESSING, default="raw")
     parser.add_argument("--device", choices=("auto", "cpu", "cuda"), default="auto")
     args = parser.parse_args()
     if args.epochs < 1 or args.batch_size < 1 or args.size < 8 or args.size % 8:
@@ -229,7 +237,7 @@ def main():
     torch.manual_seed(args.seed)
     torch.backends.cudnn.deterministic = True
     torch.backends.cudnn.benchmark = False
-    if args.preprocess == "clahe":
+    if args.preprocess != "raw":
         import cv2
 
         cv2.setNumThreads(1)

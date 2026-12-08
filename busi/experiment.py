@@ -95,13 +95,17 @@ def audit_data():
 
 def train_experiment(experiment):
     model, preprocess = TRAINERS[experiment]
+    train_configuration(RUNS / experiment, model, preprocess, COMMON["loss"])
+
+
+def train_configuration(output, model, preprocess, loss):
     subprocess.run(
         [
             sys.executable, "-u", "-m", "busi.train",
-            "--data", str(DATA), "--output", str(RUNS / experiment),
+            "--data", str(DATA), "--output", str(output),
             "--model", model, "--preprocess", preprocess, "--device", "cpu",
             "--epochs", str(COMMON["epochs"]), "--size", str(COMMON["image_size"]),
-            "--batch-size", str(COMMON["batch_size"]), "--seed", str(COMMON["seed"]), "--loss", COMMON["loss"],
+            "--batch-size", str(COMMON["batch_size"]), "--seed", str(COMMON["seed"]), "--loss", loss,
         ],
         check=True, cwd=ROOT,
     )
@@ -109,8 +113,12 @@ def train_experiment(experiment):
 
 def load_model(experiment):
     model_name, _ = TRAINERS[experiment]
+    return load_checkpoint(model_name, RUNS / experiment)
+
+
+def load_checkpoint(model_name, folder):
     model = UNet(attention=model_name == "attention-unet")
-    weights = torch.load(RUNS / experiment / "best_unet.pt", map_location="cpu", weights_only=True)
+    weights = torch.load(folder / "best_unet.pt", map_location="cpu", weights_only=True)
     model.load_state_dict(weights)
     return model.eval()
 
@@ -120,24 +128,29 @@ def otsu_mask(gray):
     return dark > 0
 
 
+def verify_training_run(folder, model, preprocess, loss):
+    result = json.loads((folder / "metrics.json").read_text(encoding="utf-8"))
+    expected = {
+        **COMMON, "model": model, "preprocess": preprocess, "loss": loss,
+        "manifest_sha256": manifest_digest(),
+    }
+    if any(result["config"].get(key) != value for key, value in expected.items()):
+        raise ValueError(f"{folder} does not match the fixed experiment settings")
+    history = result["history"]
+    best = max(history, key=lambda row: row["val"]["lesion_dice"])
+    if len(history) != COMMON["epochs"] or (best["epoch"], best["val"]) != (result["best_epoch"], result["best_val"]):
+        raise ValueError(f"{folder} has incomplete training results or inconsistent checkpoint selection")
+    return {
+        "config": result["config"], "best_epoch": best["epoch"],
+        "checkpoint_sha256": hashlib.sha256((folder / "best_unet.pt").read_bytes()).hexdigest(),
+    }
+
+
 def verify_training_runs():
-    config = {}
-    digest = manifest_digest()
-    for experiment, (model, preprocess) in TRAINERS.items():
-        result = json.loads((RUNS / experiment / "metrics.json").read_text(encoding="utf-8"))
-        expected = {**COMMON, "model": model, "preprocess": preprocess, "manifest_sha256": digest}
-        if any(result["config"].get(key) != value for key, value in expected.items()):
-            raise ValueError(f"{experiment} does not match the fixed experiment settings")
-        history = result["history"]
-        best = max(history, key=lambda row: row["val"]["lesion_dice"])
-        if len(history) != COMMON["epochs"] or best["epoch"] != result["best_epoch"] or best["val"] != result["best_val"]:
-            raise ValueError(f"{experiment} has incomplete training results or inconsistent checkpoint selection")
-        checkpoint = RUNS / experiment / "best_unet.pt"
-        config[experiment] = {
-            "config": result["config"], "best_epoch": best["epoch"],
-            "checkpoint_sha256": hashlib.sha256(checkpoint.read_bytes()).hexdigest(),
-        }
-    return config
+    return {
+        experiment: verify_training_run(RUNS / experiment, model, preprocess, COMMON["loss"])
+        for experiment, (model, preprocess) in TRAINERS.items()
+    }
 
 
 def save_test_comparison(path, images, truth, names, predictions):
@@ -152,7 +165,7 @@ def save_test_comparison(path, images, truth, names, predictions):
         (largest_normal_prediction, "Largest E2 prediction on a normal image"),
     )
     tile, padding, heading = 128, 10, 26
-    columns = ("Ultrasound", "Ground truth", *LABELS.keys())
+    columns = ("Ultrasound", "Ground truth", *predictions)
     row_height = tile + heading
     width = padding + (tile + padding) * len(columns)
     board = Image.new("RGB", (width, heading + row_height * len(cases)), "#101820")
@@ -163,7 +176,7 @@ def save_test_comparison(path, images, truth, names, predictions):
         y = heading + row * row_height
         gray = images[index]
         panels = [Image.fromarray(gray), overlay_mask(gray, truth[index], (60, 230, 140))]
-        panels.extend(overlay_mask(gray, predictions[key][1][index], (255, 100, 85)) for key in LABELS)
+        panels.extend(overlay_mask(gray, comparison[1][index], (255, 100, 85)) for comparison in predictions.values())
         for column, panel in enumerate(panels):
             board.paste(panel, (padding + column * (tile + padding), y))
         draw.text((padding, y + tile + 3), f"{names[index]} | {label}", fill="white")
