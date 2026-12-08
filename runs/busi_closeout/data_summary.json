@@ -1,0 +1,36 @@
+{
+  "split_counts": {
+    "train": {
+      "benign": 299,
+      "malignant": 143,
+      "normal": 91
+    },
+    "val": {
+      "benign": 64,
+      "malignant": 30,
+      "normal": 20
+    },
+    "test": {
+      "benign": 64,
+      "malignant": 30,
+      "normal": 20
+    },
+    "excluded": {
+      "benign": 10,
+      "malignant": 7,
+      "normal": 2
+    }
+  },
+  "manifest_sha256": "81f6ee5cf9dd8597dfd9936dcf3108e58b98606a1235a32180dfa75133b2758b",
+  "training_images": 533,
+  "training_width_range": [
+    190,
+    1048
+  ],
+  "training_height_range": [
+    310,
+    719
+  ],
+  "training_lesion_images": 442,
+  "training_lesion_median_image_fraction": 0.05582789071912
+}

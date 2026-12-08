@@ -1,0 +1,12 @@
+{
+  "labelled_methods": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6"
+  ],
+  "normal_sample_verified": true,
+  "image_upload_without_ground_truth_verified": true
+}

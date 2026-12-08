@@ -1,0 +1,272 @@
+{
+  "config": {
+    "model": "UNet",
+    "parameters": 121033,
+    "device": "cpu",
+    "device_name": "CPU",
+    "torch_version": "2.7.1+cpu",
+    "image_size": 128,
+    "batch_size": 16,
+    "learning_rate": 0.001,
+    "seed": 42,
+    "loss": "bce",
+    "threshold": 0.5,
+    "train_images": 533,
+    "val_images": 114
+  },
+  "training_seconds": 86.781,
+  "peak_gpu_allocated_mib": null,
+  "best_epoch": 15,
+  "best_val": {
+    "loss": 0.19690895825624466,
+    "lesion_dice": 0.4916505265344807,
+    "lesion_iou": 0.39247812504556173,
+    "lesion_count": 94,
+    "normal_count": 20,
+    "normal_false_positives": 10,
+    "normal_false_positive_rate": 0.5,
+    "lesions_with_empty_prediction": 12
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "seconds": 5.448,
+      "train_loss": 0.7619140111259404,
+      "val": {
+        "loss": 0.6714495159032052,
+        "lesion_dice": 0.14316826061769025,
+        "lesion_iou": 0.08200410637022384,
+        "lesion_count": 94,
+        "normal_count": 20,
+        "normal_false_positives": 20,
+        "normal_false_positive_rate": 1.0,
+        "lesions_with_empty_prediction": 0
+      }
+    },
+    {
+      "epoch": 2,
+      "seconds": 5.28,
+      "train_loss": 0.6320043095504589,
+      "val": {
+        "loss": 0.592787274143152,
+        "lesion_dice": 0.09195374820299332,
+        "lesion_iou": 0.04922896229986772,
+        "lesion_count": 94,
+        "normal_count": 20,
+        "normal_false_positives": 20,
+        "normal_false_positive_rate": 1.0,
+        "lesions_with_empty_prediction": 0
+      }
+    },
+    {
+      "epoch": 3,
+      "seconds": 5.457,
+      "train_loss": 0.5695364526691401,
+      "val": {
+        "loss": 0.5556082955577917,
+        "lesion_dice": 0.2702550926432166,
+        "lesion_iou": 0.17529826159017536,
+        "lesion_count": 94,
+        "normal_count": 20,
+        "normal_false_positives": 20,
+        "normal_false_positive_rate": 1.0,
+        "lesions_with_empty_prediction": 0
+      }
+    },
+    {
+      "epoch": 4,
+      "seconds": 5.582,
+      "train_loss": 0.5124173861059865,
+      "val": {
+        "loss": 0.46182135322637724,
+        "lesion_dice": 0.24802570410044308,
+        "lesion_iou": 0.1662342832207066,
+        "lesion_count": 94,
+        "normal_count": 20,
+        "normal_false_positives": 20,
+        "normal_false_positive_rate": 1.0,
+        "lesions_with_empty_prediction": 0
+      }
+    },
+    {
+      "epoch": 5,
+      "seconds": 5.315,
+      "train_loss": 0.4610267733319839,
+      "val": {
+        "loss": 0.4342348021373414,
+        "lesion_dice": 0.39234459847199277,
+        "lesion_iou": 0.2920811787216295,
+        "lesion_count": 94,
+        "normal_count": 20,
+        "normal_false_positives": 20,
+        "normal_false_positive_rate": 1.0,
+        "lesions_with_empty_prediction": 0
+      }
+    },
+    {
+      "epoch": 6,
+      "seconds": 5.357,
+      "train_loss": 0.41167056185890544,
+      "val": {
+        "loss": 0.40103901687421295,
+        "lesion_dice": 0.41779810178223414,
+        "lesion_iou": 0.3160800258312862,
+        "lesion_count": 94,
+        "normal_count": 20,
+        "normal_false_positives": 15,
+        "normal_false_positive_rate": 0.75,
+        "lesions_with_empty_prediction": 6
+      }
+    },
+    {
+      "epoch": 7,
+      "seconds": 5.324,
+      "train_loss": 0.3730800651698801,
+      "val": {
+        "loss": 0.37280109733865974,
+        "lesion_dice": 0.4041552184289909,
+        "lesion_iou": 0.29755403737274905,
+        "lesion_count": 94,
+        "normal_count": 20,
+        "normal_false_positives": 19,
+        "normal_false_positive_rate": 0.95,
+        "lesions_with_empty_prediction": 3
+      }
+    },
+    {
+      "epoch": 8,
+      "seconds": 5.307,
+      "train_loss": 0.3347254993208801,
+      "val": {
+        "loss": 0.31706429468958003,
+        "lesion_dice": 0.3620802656521077,
+        "lesion_iou": 0.2848390046712371,
+        "lesion_count": 94,
+        "normal_count": 20,
+        "normal_false_positives": 1,
+        "normal_false_positive_rate": 0.05,
+        "lesions_with_empty_prediction": 22
+      }
+    },
+    {
+      "epoch": 9,
+      "seconds": 5.317,
+      "train_loss": 0.30164625441155785,
+      "val": {
+        "loss": 0.28895067384368495,
+        "lesion_dice": 0.42010579012691074,
+        "lesion_iou": 0.32598075449654573,
+        "lesion_count": 94,
+        "normal_count": 20,
+        "normal_false_positives": 8,
+        "normal_false_positive_rate": 0.4,
+        "lesions_with_empty_prediction": 14
+      }
+    },
+    {
+      "epoch": 10,
+      "seconds": 5.538,
+      "train_loss": 0.2753748091367575,
+      "val": {
+        "loss": 0.2574491208059746,
+        "lesion_dice": 0.4022218798073784,
+        "lesion_iou": 0.31914877363140404,
+        "lesion_count": 94,
+        "normal_count": 20,
+        "normal_false_positives": 5,
+        "normal_false_positive_rate": 0.25,
+        "lesions_with_empty_prediction": 16
+      }
+    },
+    {
+      "epoch": 11,
+      "seconds": 5.712,
+      "train_loss": 0.2515645617615662,
+      "val": {
+        "loss": 0.2589425543944041,
+        "lesion_dice": 0.3583147642246204,
+        "lesion_iou": 0.278286949180383,
+        "lesion_count": 94,
+        "normal_count": 20,
+        "normal_false_positives": 2,
+        "normal_false_positive_rate": 0.1,
+        "lesions_with_empty_prediction": 26
+      }
+    },
+    {
+      "epoch": 12,
+      "seconds": 5.307,
+      "train_loss": 0.23045871383030017,
+      "val": {
+        "loss": 0.27500309808212414,
+        "lesion_dice": 0.4382402203103148,
+        "lesion_iou": 0.34923126542582894,
+        "lesion_count": 94,
+        "normal_count": 20,
+        "normal_false_positives": 16,
+        "normal_false_positive_rate": 0.8,
+        "lesions_with_empty_prediction": 1
+      }
+    },
+    {
+      "epoch": 13,
+      "seconds": 5.339,
+      "train_loss": 0.21409127367817662,
+      "val": {
+        "loss": 0.21965494072228148,
+        "lesion_dice": 0.475818981980473,
+        "lesion_iou": 0.3762693978054644,
+        "lesion_count": 94,
+        "normal_count": 20,
+        "normal_false_positives": 7,
+        "normal_false_positive_rate": 0.35,
+        "lesions_with_empty_prediction": 10
+      }
+    },
+    {
+      "epoch": 14,
+      "seconds": 5.342,
+      "train_loss": 0.19961553258475398,
+      "val": {
+        "loss": 0.20980414434483177,
+        "lesion_dice": 0.41301702991520944,
+        "lesion_iou": 0.338975888266226,
+        "lesion_count": 94,
+        "normal_count": 20,
+        "normal_false_positives": 2,
+        "normal_false_positive_rate": 0.1,
+        "lesions_with_empty_prediction": 25
+      }
+    },
+    {
+      "epoch": 15,
+      "seconds": 5.313,
+      "train_loss": 0.18603419927673984,
+      "val": {
+        "loss": 0.19690895825624466,
+        "lesion_dice": 0.4916505265344807,
+        "lesion_iou": 0.39247812504556173,
+        "lesion_count": 94,
+        "normal_count": 20,
+        "normal_false_positives": 10,
+        "normal_false_positive_rate": 0.5,
+        "lesions_with_empty_prediction": 12
+      }
+    },
+    {
+      "epoch": 16,
+      "seconds": 5.338,
+      "train_loss": 0.17476367729577966,
+      "val": {
+        "loss": 0.20863723467316544,
+        "lesion_dice": 0.4388482659880806,
+        "lesion_iou": 0.3547627287196766,
+        "lesion_count": 94,
+        "normal_count": 20,
+        "normal_false_positives": 4,
+        "normal_false_positive_rate": 0.2,
+        "lesions_with_empty_prediction": 14
+      }
+    }
+  ]
+}

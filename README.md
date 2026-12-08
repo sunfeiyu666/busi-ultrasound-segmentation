@@ -66,6 +66,7 @@ python -m busi.experiment evaluate
 ```powershell
 python -m busi.demo
 ```
+![演示截图](images/demo.png)
 
 打开终端显示的本地地址，选择 BUSI 验证样本或上传图像，再选择算法。带标注样本显示人工轮廓、预测区域、Dice 和 IoU。演示仅用于课程展示。
 

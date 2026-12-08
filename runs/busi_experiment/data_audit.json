@@ -1,0 +1,27 @@
+{
+  "counts": {
+    "excluded": {
+      "benign": 10,
+      "malignant": 7,
+      "normal": 2
+    },
+    "test": {
+      "benign": 64,
+      "malignant": 30,
+      "normal": 20
+    },
+    "train": {
+      "benign": 299,
+      "malignant": 143,
+      "normal": 91
+    },
+    "val": {
+      "benign": 64,
+      "malignant": 30,
+      "normal": 20
+    }
+  },
+  "manifest_sha256": "81f6ee5cf9dd8597dfd9936dcf3108e58b98606a1235a32180dfa75133b2758b",
+  "known_duplicate_groups_spanning_splits": 0,
+  "image_mask_pairs_checked": 761
+}

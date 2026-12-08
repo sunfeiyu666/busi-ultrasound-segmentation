@@ -1,0 +1,5 @@
+﻿experiment,method,lesion_dice,lesion_iou,lesion_count,normal_count,normal_false_positives,normal_false_positive_rate,lesions_with_empty_prediction
+E1,Otsu,0.20095732393852764,0.12750760140713363,94,20,20,1.0,0
+E2,U-Net,0.6137105616648612,0.5076874047258887,94,20,15,0.75,8
+E3,CLAHE + U-Net,0.6172023559221141,0.49701998259289765,94,20,19,0.95,2
+E4,Attention U-Net,0.571427860732883,0.46230172788541607,94,20,6,0.3,11

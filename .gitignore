@@ -3,7 +3,6 @@
 /.busi_env_cache/
 /Dataset_BUSI/
 /local/
-/runs/
 __pycache__/
 *.pyc
 *.pt
